@@ -14,6 +14,12 @@ public class ConnexionJdbc {
     private static final String PASSWORD = "00000000";
 
     public static Connection getConnection() throws SQLException {
+    	 try {
+    	        Class.forName("com.mysql.cj.jdbc.Driver");
+    	    } catch (ClassNotFoundException e) {
+    	        throw new RuntimeException("Driver MySQL introuvable", e);
+    	    }
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
+    
 }
