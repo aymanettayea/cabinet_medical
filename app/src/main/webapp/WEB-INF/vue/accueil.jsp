@@ -19,32 +19,6 @@
             color: #263445;
         }
 
-        nav {
-            background: #176b87;
-            color: white;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        nav h2 {
-            font-size: 23px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
         .hero {
             background: linear-gradient(135deg, #176b87, #64b6c8);
             color: white;
@@ -127,16 +101,6 @@
         }
 
         @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            nav a {
-                margin: 8px;
-                display: inline-block;
-            }
-
             .hero h1 {
                 font-size: 28px;
             }
@@ -146,15 +110,7 @@
 
 <body>
 
-    <nav>
-        <h2>Cabinet Médical</h2>
-
-        <div>
-            <a href="${pageContext.request.contextPath}/accueil">Accueil</a>
-            <a href="${pageContext.request.contextPath}/controller">Patients</a>
-            <a href="${pageContext.request.contextPath}/rendez-vous">Rendez-vous</a>
-        </div>
-    </nav>
+    <%@ include file="navbar.jsp" %>
 
     <section class="hero">
         <h1>Bienvenue au Cabinet Médical</h1>
@@ -175,7 +131,8 @@
                     Gérer les informations et les dossiers des médecins
                     du cabinet médical.
                 </p>
-                <a href="#" class="btn">Accéder</a>
+                <a href="${pageContext.request.contextPath}/medecins"
+                   class="btn">Accéder</a>
             </div>
 
             <div class="card">

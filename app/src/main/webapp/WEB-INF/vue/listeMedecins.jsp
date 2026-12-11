@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="ma.estk.cabinet.model.Medecin" %>
@@ -14,12 +13,12 @@
             font-family: Arial, sans-serif;
             background: #f4f6f9;
             margin: 0;
-            padding: 30px;
+            padding: 0;
         }
 
         .container {
             max-width: 1100px;
-            margin: auto;
+            margin: 30px auto;
             background: white;
             padding: 25px;
             border-radius: 10px;
@@ -32,7 +31,7 @@
         }
 
         h2 {
-            color: #263b5e;
+            color: white;
         }
 
         .add-button {
@@ -78,6 +77,8 @@
 </head>
 
 <body>
+
+<%@ include file="navbar.jsp" %>
 
 <div class="container">
 
