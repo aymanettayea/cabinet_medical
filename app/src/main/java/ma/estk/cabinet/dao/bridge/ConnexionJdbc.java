@@ -16,17 +16,17 @@ public class ConnexionJdbc {
             System.getenv("DB_PASSWORD");
 
     public static Connection getConnection() throws SQLException {
+    	 try {
+    	        Class.forName("com.mysql.cj.jdbc.Driver");
+    	    } catch (ClassNotFoundException e) {
+    	        throw new RuntimeException("Driver MySQL introuvable", e);
+    	    }
 
         if (PASSWORD == null || PASSWORD.isBlank()) {
             throw new SQLException("DB_PASSWORD environment variable is not configured.");
         }
 
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            throw new SQLException("MySQL JDBC Driver not found", e);
-        }
-
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
+    
 }
