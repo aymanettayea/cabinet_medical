@@ -4,21 +4,29 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifier rendez-vous</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f4f6f9;
-            padding: 30px;
+            margin: 0;
+            padding: 0;
         }
 
         .container {
             max-width: 600px;
-            margin: auto;
+            width: calc(100% - 30px);
+            margin: 40px auto;
             background: white;
             padding: 25px;
             border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
         h1 {
@@ -26,9 +34,15 @@
             color: #263b5e;
         }
 
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #333;
+            font-weight: bold;
+        }
+
         input, select, button {
             width: 100%;
-            box-sizing: border-box;
             padding: 12px;
             margin: 10px 0;
             border: 1px solid #ccc;
@@ -40,6 +54,11 @@
             color: white;
             border: none;
             cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
         }
 
         .back {
@@ -47,11 +66,18 @@
             text-align: center;
             margin-top: 15px;
             color: #2563eb;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 
 <body>
+
+<%@ include file="navbar.jsp" %>
 
 <div class="container">
 
@@ -82,6 +108,7 @@
 
         <label>Statut</label>
         <select name="statut" required>
+
             <option value="EN_ATTENTE"
                 ${rendezVous.statut == 'EN_ATTENTE' ? 'selected' : ''}>
                 En attente
@@ -96,9 +123,12 @@
                 ${rendezVous.statut == 'ANNULE' ? 'selected' : ''}>
                 Annulé
             </option>
+
         </select>
 
-        <button type="submit">Enregistrer les modifications</button>
+        <button type="submit">
+            Enregistrer les modifications
+        </button>
 
     </form>
 

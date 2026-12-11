@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -17,19 +16,17 @@
             font-family: Arial, sans-serif;
             background: #eef4f9;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
+            padding: 0;
         }
 
         .container {
             background: white;
-            width: 100%;
+            width: calc(100% - 30px);
             max-width: 550px;
             padding: 35px;
             border-radius: 15px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
         }
 
         h1 {
@@ -102,6 +99,8 @@
 </head>
 
 <body>
+
+    <%@ include file="navbar.jsp" %>
 
     <div class="container">
 
